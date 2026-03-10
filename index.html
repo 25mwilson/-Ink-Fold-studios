@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ink & Fold Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Quicksand',sans-serif;
+background:#f3e9e2;
+margin:0;
+text-align:center;
+color:#4a3f35;
+}
+
+header{
+background:#7a5c49;
+color:white;
+padding:40px;
+border-bottom-left-radius:40px;
+border-bottom-right-radius:40px;
+}
+
+h1{
+font-family:'Pacifico',cursive;
+font-size:42px;
+margin:0;
+}
+
+nav{
+margin-top:20px;
+}
+
+nav a{
+background:#d8c3b4;
+padding:10px 18px;
+margin:5px;
+border-radius:20px;
+text-decoration:none;
+color:#4a3f35;
+font-weight:600;
+display:inline-block;
+}
+
+section{
+background:white;
+margin:40px auto;
+padding:30px;
+width:85%;
+max-width:900px;
+border-radius:25px;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.product{
+background:#faf6f2;
+padding:15px;
+border-radius:20px;
+}
+
+.product img{
+width:100%;
+border-radius:15px;
+}
+
+.button{
+background:#7a5c49;
+color:white;
+padding:10px 20px;
+border-radius:20px;
+display:inline-block;
+margin-top:10px;
+cursor:pointer;
+border:none;
+}
+
+.checkout{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.checkout-box{
+background:white;
+padding:35px;
+border-radius:25px;
+width:85%;
+max-width:720px;
+}
+
+.checkout-box img{
+width:80%;
+max-height:280px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.cart{
+position:fixed;
+top:20px;
+right:20px;
+background:#7a5c49;
+color:white;
+padding:10px 15px;
+border-radius:20px;
+}
+
+.notification{
+position:fixed;
+top:80px;
+right:20px;
+background:#7a5c49;
+color:white;
+padding:12px 18px;
+border-radius:20px;
+display:none;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Ink & Fold Studio</h1>
+<p>Handmade cards created with care</p>
+
+<nav>
+<a href="#products">Products</a>
+<a href="#gallery">Gallery</a>
+<a href="#order">Order</a>
+<a href="#faq">FAQs</a>
+</nav>
+
+</header>
+
+<div class="cart">
+Cart: <span id="cartCount">0</span>
+</div>
+
+<div class="notification" id="notification">
+✓ Added to cart!
+</div>
+
+<section id="products">
+
+<h2>Our Cards</h2>
+
+<div class="products">
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48">
+
+<h3>Pre-Made Handmade Card</h3>
+
+<p>Beautiful ready-made handmade card.</p>
+
+<p><b>£2.50</b></p>
+
+<button class="button" onclick="openCheckout('premade')">Buy Now</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659">
+
+<h3>Personalised Text Card</h3>
+
+<p>Add your own short message.</p>
+
+<p><b>£3</b></p>
+
+<button class="button" onclick="openCheckout('text')">Buy Now</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71">
+
+<h3>Personalised Drawing Card</h3>
+
+<p>Custom drawing and message.</p>
+
+<p><b>£4</b></p>
+
+<button class="button" onclick="openCheckout('drawing')">Buy Now</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+
+<h3>Premium Pack</h3>
+
+<p>Choose any five cards.</p>
+
+<p><b>£15</b></p>
+
+<button class="button" onclick="openCheckout('premium')">Buy Now</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2>Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48">
+
+<img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659">
+
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71">
+
+<img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8">
+
+</div>
+
+</section>
+
+<section id="order">
+
+<h2>Order Form</h2>
+
+<form action="mailto:25mwilson@saintcecilias.london" method="post" enctype="text/plain">
+
+<select id="productSelect" name="Product">
+
+<option value="">Choose product</option>
+
+<option value="premade">Pre-Made Card</option>
+
+<option value="text">Text Card</option>
+
+<option value="drawing">Drawing Card</option>
+
+<option value="premium">Premium Pack</option>
+
+</select>
+
+<br>
+
+<textarea name="Message" placeholder="Card message"></textarea>
+
+<br>
+
+<input type="email" name="CustomerEmail" placeholder="Your email">
+
+<br><br>
+
+<button class="button" type="submit">Send Order</button>
+
+<br><br>
+
+<a class="button" href="https://paypal.me/" target="_blank">Proceed to PayPal</a>
+
+</form>
+
+</section>
+
+<section id="faq">
+
+<h2>FAQs</h2>
+
+<details>
+<summary>How long does delivery take?</summary>
+<p>Cards are usually prepared within a few days.</p>
+</details>
+
+</section>
+
+
+<div class="checkout" id="checkout">
+
+<div class="checkout-box">
+
+<img id="checkoutImg">
+
+<h2 id="checkoutTitle"></h2>
+
+<p id="checkoutDesc"></p>
+
+<br>
+
+<button class="button" onclick="addToCart()">Add to Cart</button>
+
+<button class="button" onclick="goToOrder()">Buy Now</button>
+
+<br><br>
+
+<button onclick="closeCheckout()">Close</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart=0
+let selectedProduct=""
+
+function openCheckout(type){
+
+selectedProduct=type
+
+let img=""
+let title=""
+let desc=""
+
+if(type=="premade"){
+img="https://images.unsplash.com/photo-1549465220-1a8b9238cd48"
+title="Pre-Made Handmade Card"
+desc="A ready-made handmade card for birthdays and celebrations."
+}
+
+if(type=="text"){
+img="https://images.unsplash.com/photo-1511988617509-a57c8a288659"
+title="Personalised Text Card"
+desc="Add your own short message to a handmade card."
+}
+
+if(type=="drawing"){
+img="https://images.unsplash.com/photo-1505576399279-565b52d4ac71"
+title="Personalised Drawing Card"
+desc="A completely custom card with a drawing and message."
+}
+
+if(type=="premium"){
+img="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8"
+title="Premium Pack"
+desc="Choose any five cards and save on delivery."
+}
+
+document.getElementById("checkoutImg").src=img
+document.getElementById("checkoutTitle").innerText=title
+document.getElementById("checkoutDesc").innerText=desc
+
+document.getElementById("checkout").style.display="flex"
+
+}
+
+function closeCheckout(){
+document.getElementById("checkout").style.display="none"
+}
+
+function addToCart(){
+
+cart++
+document.getElementById("cartCount").innerText=cart
+
+let note=document.getElementById("notification")
+
+note.style.display="block"
+
+setTimeout(function(){
+note.style.display="none"
+},2000)
+
+}
+
+function goToOrder(){
+
+document.getElementById("checkout").style.display="none"
+
+document.getElementById("productSelect").value=selectedProduct
+
+document.getElementById("order").scrollIntoView()
+
+}
+
+</script>
+
+</body>
+</html>
